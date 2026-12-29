@@ -1,6 +1,6 @@
 {
   "name": "subfix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Repair SRT and WebVTT subtitles: encoding, timing, overlaps, reading speed and line length. In the browser and on the command line, no dependencies.",
   "type": "module",
   "bin": { "subfix": "bin/subfix.mjs" },

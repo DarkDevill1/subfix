@@ -140,7 +140,6 @@ function renderSummary() {
     ['Extended', report.extended],
     ['Split for length', report.split],
     ['Lines wrapped', report.wrapped],
-    ['Still too fast', report.stillFast],
     ['Dropped', report.dropped],
     ['Reading speed', report.out ? Math.round(report.minCps) + ' to ' + Math.round(report.maxCps) + ' cps' : 'n/a']
   ];

@@ -10,7 +10,7 @@
  * Every function is pure: text in, data out, no DOM.
  */
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 
 /* ------------------------------------------------------------------ times */
 
