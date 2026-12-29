@@ -1,0 +1,49 @@
+1
+00:00:01,000 --> 00:00:04,000
+This is what a normal cue looks like.
+
+2
+00:00:04,500 --> 00:00:07,000
+The next one is fine too.
+
+3
+00:00:06,800 --> 00:00:09,000
+This cue starts before the one above it has finished, which is the overlap.
+
+4
+00:00:09,500 --> 00:00:10,700
+Ninety six characters in one comma two seconds is about eighty characters per second and nobody can read that.
+
+5
+00:00:11,000 --> 00:00:11,300
+Blink
+
+6
+00:00:12,000 --> 00:00:15,000
+A single line of subtitles that runs on well past the point where it should have been wrapped onto a second line.
+
+7
+00:00:15,500 --> 00:00:18,000
+ÙØ±Ø­Ø¨Ø§ Ø¨ÙÙ ÙÙ Ø§ÙØ¹Ø±Ø¶
+
+8
+00:00:18,500 --> 00:00:21,000
+cafÃ© dÃ©jÃ  vu
+
+9
+00:00:21,500 --> 00:00:24,000
+Two lines that are
+split sensibly already.
+
+10
+00:00:24,500 --> 00:00:30,000
+This one sits on screen for five and a half seconds and runs into the cue below it.
+
+
+11
+00:00:28,000 --> 00:00:31,000
+And this one starts early.
+
+12
+00:00:32,000 --> 00:00:35,000
+Back to normal.

@@ -1,0 +1,13 @@
+{
+  "name": "subfix",
+  "version": "1.0.0",
+  "description": "Repair SRT and WebVTT subtitles: encoding, timing, overlaps, reading speed and line length. In the browser and on the command line, no dependencies.",
+  "type": "module",
+  "bin": { "subfix": "bin/subfix.mjs" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/verify-ui.mjs"
+  },
+  "keywords": ["subtitles", "srt", "vtt", "webvtt", "caption", "subtitle-timing", "encoding", "cli", "browser"],
+  "engines": { "node": ">=18" }
+}

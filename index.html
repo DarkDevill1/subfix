@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>subfix - repair subtitles</title>
+<meta name="description" content="Fix a subtitle file: encoding, timing, overlaps, reading speed and line length. SRT and WebVTT in, SRT or WebVTT out, in your browser. Nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1116'/%3E%3Crect x='6' y='9' width='20' height='4' rx='2' fill='%233ddc97'/%3E%3Crect x='6' y='16' width='13' height='4' rx='2' fill='%233ddc97'/%3E%3Crect x='6' y='23' width='17' height='3' rx='1.5' fill='%235c6b7a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="7" fill="#11151c"></rect>
+      <rect x="6" y="9" width="20" height="4" rx="2" fill="#3ddc97"></rect>
+      <rect x="6" y="16" width="13" height="4" rx="2" fill="#3ddc97"></rect>
+      <rect x="6" y="23" width="17" height="3" rx="1.5" fill="#5c6b7a"></rect>
+    </svg>
+    <div>
+      <h1>subfix</h1>
+      <p>Repair a subtitle file: encoding, timing, overlaps, reading speed, line length.</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="badge" id="version">v1.0.0</span>
+    <a class="ghost-link" href="https://github.com/DarkDevill1/subfix" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <section class="drop" id="drop">
+    <h2>Drop a subtitle file here</h2>
+    <p class="sub">SRT and WebVTT. It stays on your device: nothing is uploaded, no server is involved.</p>
+    <div class="drop-actions">
+      <button class="primary" id="pick">Choose a file</button>
+      <button class="secondary" id="sample">Load the broken sample</button>
+      <button class="secondary" id="paste-toggle">Paste text</button>
+    </div>
+    <input type="file" id="file" accept=".srt,.vtt,.txt,text/plain" hidden>
+    <div class="paste-wrap" id="paste-wrap" hidden>
+      <textarea id="paste" spellcheck="false" placeholder="Paste an SRT or WebVTT file here, then press Repair"></textarea>
+      <button class="primary" id="repair-paste">Repair this text</button>
+    </div>
+    <p class="status" id="status" hidden></p>
+  </section>
+
+  <section class="results" id="results" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="timeline" id="timeline" aria-label="Cue timeline"></div>
+
+    <div class="toolbar">
+      <div class="grid-controls">
+        <div class="field">
+          <label for="shift">Shift (ms)</label>
+          <input type="number" id="shift" value="0" step="100">
+        </div>
+        <div class="field">
+          <label for="scale">Retime for frame rate</label>
+          <select id="scale">
+            <option value="1">Leave the timing alone</option>
+            <option value="1.0427083333">23.976 to 25 fps (film to PAL)</option>
+            <option value="0.9590416667">25 to 23.976 fps (PAL to film)</option>
+            <option value="1.001">24 to 23.976 fps</option>
+            <option value="0.999">23.976 to 24 fps</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cps">Max characters per second</label>
+          <input type="number" id="cps" value="21" min="8" max="40" step="1">
+        </div>
+        <div class="field">
+          <label for="min-duration">Shortest cue (ms)</label>
+          <input type="number" id="min-duration" value="700" min="200" max="3000" step="100">
+        </div>
+        <div class="field">
+          <label for="max-chars">Longest line (characters)</label>
+          <input type="number" id="max-chars" value="42" min="16" max="80" step="1">
+        </div>
+        <div class="field">
+          <label for="max-lines">Lines per cue</label>
+          <input type="number" id="max-lines" value="2" min="1" max="4" step="1">
+        </div>
+      </div>
+      <div class="toggles">
+        <label class="check"><input type="checkbox" id="fix-overlaps" checked> Trim overlaps</label>
+        <label class="check"><input type="checkbox" id="extend-short" checked> Extend short cues</label>
+        <label class="check"><input type="checkbox" id="split-long" checked> Split cues that need more than the frame</label>
+        <label class="check"><input type="checkbox" id="wrap-lines" checked> Wrap lines</label>
+      </div>
+    </div>
+
+    <div class="report" id="report"></div>
+
+    <div class="toolbar">
+      <div class="export">
+        <button class="primary small" id="export-srt">Download SRT</button>
+        <button class="secondary small" id="export-vtt">Download VTT</button>
+        <button class="secondary small" id="export-txt">Download plain text</button>
+        <button class="secondary small" id="copy">Copy as SRT</button>
+      </div>
+      <span class="muted" id="source-name"></span>
+    </div>
+
+    <div class="cues" id="cues"></div>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-line">subfix <span id="footer-version"></span>. Reads SRT and WebVTT, reports what is wrong, fixes what you ask it to, and writes the file back out. Everything runs in this tab: no upload, no server, no account.</p>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
